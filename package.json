@@ -1,0 +1,54 @@
+{
+  "name": "n8n-nodes-iranrouter",
+  "version": "1.0.0",
+  "description": "n8n community node for IranRouter (iranrouter.com) — access 570+ AI models with one ir- API key and Rial billing",
+  "license": "MIT",
+  "homepage": "https://iranrouter.com/en/docs/guides/tools/n8n",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "iranrouter",
+    "ai",
+    "llm",
+    "openai-compatible",
+    "iran"
+  ],
+  "author": {
+    "name": "IranRouter",
+    "email": "contact@iranrouter.com",
+    "url": "https://iranrouter.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IranRouter/n8n-nodes-iranrouter.git"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs'); fs.mkdirSync('dist/nodes/IranRouter',{recursive:true}); fs.copyFileSync('nodes/IranRouter/iranrouter.svg','dist/nodes/IranRouter/iranrouter.svg'); fs.copyFileSync('nodes/IranRouter/IranRouter.node.json','dist/nodes/IranRouter/IranRouter.node.json');\"",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "check": "npm test && npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/IranRouterApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/IranRouter/IranRouter.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "n8n-workflow": "*",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

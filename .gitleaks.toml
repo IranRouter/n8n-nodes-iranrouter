@@ -1,0 +1,19 @@
+title = "n8n-nodes-iranrouter Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "iranrouter-api-key"
+description = "Detected a potential IranRouter API key"
+regex = '''\bir-[A-Za-z0-9_-]{20,}\b'''
+keywords = ["ir-"]
+
+[allowlist]
+description = "Allow placeholder and synthetic test keys"
+regexes = [
+  '''ir-\.\.\.''',
+  '''ir-valid-test-key''',
+  '''ir-super-secret-token-123456''',
+  '''ir-secret-do-not-leak-999''',
+]
