@@ -53,6 +53,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Build n8n node package
         run: npm run build
+      - name: Lint n8n node package
+        run: npx n8n-node lint
       - name: Verify compiled outputs exist
         run: |
           test -f dist/credentials/IranRouterApi.credentials.js
@@ -63,5 +65,5 @@ jobs:
         run: |
           node -e "JSON.parse(require('node:fs').readFileSync('package.json','utf8')); console.log('package.json OK')"
           ruby -ryaml -e 'Dir[".github/**/*.yml"].each { |f| YAML.load_file(f); puts "OK: #{f}" }'
-      - name: Run npm pack dry-run
-        run: npm pack --dry-run
+      - name: Run npm publish dry-run
+        run: npm publish --dry-run

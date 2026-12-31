@@ -1,0 +1,50 @@
+# Publishes @iranrouter/n8n-nodes-iranrouter to npm on version tag push (*.*.* without v prefix),
+# following n8n-nodes-starter OIDC Trusted Publishing and provenance guidelines.
+# Note: Uses `npm stage publish` so each release requires 2FA approval on npmjs.com.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - "*.*.*"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    name: Test, build, and stage publish @iranrouter/n8n-nodes-iranrouter
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - name: Upgrade npm for OIDC Trusted Publishing
+        run: npm install -g npm@latest
+      - name: Verify package.json version matches tag
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            const tag = process.env.GITHUB_REF_NAME || "";
+            if (pkg.version !== tag) {
+              throw new Error(`Version mismatch: tag=${tag} package.json=${pkg.version}`);
+            }
+            console.log("Version verified:", tag);
+          '
+      - name: Run offline unit tests
+        run: npm test
+      - name: Install devDependencies and build
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+      - name: Stage publish via npm Trusted Publishing (OIDC, no NPM_TOKEN)
+        run: npm stage publish --access public
