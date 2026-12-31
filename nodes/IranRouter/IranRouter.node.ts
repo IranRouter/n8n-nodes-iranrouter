@@ -31,7 +31,7 @@ export class IranRouter implements INodeType {
     group: ["transform"],
     version: 1,
     subtitle: '={{$parameter["operation"]}}',
-    description: "Connect n8n workflows to 570+ AI models via IranRouter (iranrouter.com)",
+    description: "Connect n8n workflows to the IranRouter API (iranrouter.com) with 500+ AI models",
     defaults: {
       name: "IranRouter",
     },

@@ -1,8 +1,11 @@
 {
-  "name": "n8n-nodes-iranrouter",
+  "name": "@iranrouter/n8n-nodes-iranrouter",
   "version": "1.0.0",
-  "description": "n8n community node for IranRouter (iranrouter.com) — access 570+ AI models with one ir- API key and Rial billing",
+  "description": "Official n8n node for the IranRouter API (iranrouter.com) — access 500+ AI models through a single OpenAI-compatible API key",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "homepage": "https://iranrouter.com/en/docs/guides/tools/n8n",
   "keywords": [
     "n8n-community-node-package",
@@ -44,6 +47,7 @@
     ]
   },
   "devDependencies": {
+    "@n8n/node-cli": "^0.23.0",
     "@types/node": "^22.0.0",
     "n8n-workflow": "*",
     "typescript": "5.9.3"
