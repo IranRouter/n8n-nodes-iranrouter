@@ -3,11 +3,13 @@ import type {
   ICredentialTestRequest,
   ICredentialType,
   INodeProperties,
+  Icon,
 } from "n8n-workflow";
 
 export class IranRouterApi implements ICredentialType {
   name = "iranRouterApi";
   displayName = "IranRouter API";
+  icon: Icon = "file:../nodes/IranRouter/iranrouter.svg";
   documentationUrl = "https://iranrouter.com/en/docs/guides/tools/n8n";
 
   properties: INodeProperties[] = [

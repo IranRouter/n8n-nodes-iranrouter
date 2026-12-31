@@ -120,7 +120,7 @@ export class IranRouter implements INodeType {
         },
         default: "",
         required: true,
-        description: "Choose from the list of models accessible to your API key.",
+        description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
       },
       {
         displayName: "System Prompt",
@@ -135,7 +135,7 @@ export class IranRouter implements INodeType {
           },
         },
         default: "",
-        description: "Optional system instruction sent before the user prompt.",
+        description: "Optional system instruction sent before the user prompt",
       },
       {
         displayName: "Prompt",
@@ -151,7 +151,7 @@ export class IranRouter implements INodeType {
         },
         default: "",
         required: true,
-        description: "User message sent to the model.",
+        description: "User message sent to the model",
       },
       {
         displayName: "Additional Options",
@@ -174,7 +174,7 @@ export class IranRouter implements INodeType {
               numberPrecision: 0,
             },
             default: 1024,
-            description: "Maximum number of tokens to generate.",
+            description: "Maximum number of tokens to generate",
           },
           {
             displayName: "Temperature",
@@ -186,14 +186,14 @@ export class IranRouter implements INodeType {
               numberStepSize: 0.1,
             },
             default: 0.7,
-            description: "Sampling temperature between 0 and 2.",
+            description: "Sampling temperature between 0 and 2",
           },
           {
             displayName: "JSON Mode",
             name: "jsonMode",
             type: "boolean",
             default: false,
-            description: "Whether to request a JSON object via response_format.",
+            description: "Whether to request a JSON object via response_format",
           },
         ],
       },

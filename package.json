@@ -30,7 +30,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs'); fs.mkdirSync('dist/nodes/IranRouter',{recursive:true}); fs.copyFileSync('nodes/IranRouter/iranrouter.svg','dist/nodes/IranRouter/iranrouter.svg'); fs.copyFileSync('nodes/IranRouter/IranRouter.node.json','dist/nodes/IranRouter/IranRouter.node.json');\"",
-    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "check": "npm test && npm run build"
   },
   "files": [

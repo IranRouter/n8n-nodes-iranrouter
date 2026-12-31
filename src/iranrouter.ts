@@ -2,8 +2,31 @@ export const DEFAULT_BASE_URL = "https://iranrouter.com/v1";
 export const DEFAULT_MODEL = "deepseek/deepseek-v4-flash:free";
 const MAX_ERROR_MESSAGE_LEN = 500;
 
-const CONTROL_CHAR_RE = /[\x00-\x1f\x7f]/;
-const CONTROL_CHAR_GLOBAL_RE = /[\x00-\x1f\x7f]+/g;
+function hasControlChar(value: string): boolean {
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if (code < 32 || code === 127) return true;
+  }
+  return false;
+}
+
+function replaceControlChars(value: string): string {
+  let out = "";
+  let inRun = false;
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if (code < 32 || code === 127) {
+      if (!inRun) {
+        out += " ";
+        inRun = true;
+      }
+    } else {
+      out += value[i];
+      inRun = false;
+    }
+  }
+  return out;
+}
 const WHITESPACE_RE = /\s/;
 const IPV4_LOOPBACK_RE = /^127(?:\.\d{1,3}){3}$/;
 
@@ -58,7 +81,7 @@ export function normalizeBaseUrl(raw?: unknown): string {
     throw new Error("Invalid base URL: expected a string.");
   }
   const rawInput = typeof raw === "string" ? raw : DEFAULT_BASE_URL;
-  if (CONTROL_CHAR_RE.test(rawInput)) {
+  if (hasControlChar(rawInput)) {
     throw new Error("Invalid base URL: control characters are not allowed.");
   }
   const input = rawInput.trim() || DEFAULT_BASE_URL;
@@ -107,7 +130,7 @@ export function validateApiKey(raw?: unknown): string {
     throw new Error("API key must be a string.");
   }
   const value = typeof raw === "string" ? raw : "";
-  if (CONTROL_CHAR_RE.test(value)) {
+  if (hasControlChar(value)) {
     throw new Error("API key contains invalid control characters.");
   }
   const key = value.trim();
@@ -133,7 +156,7 @@ export function redactSecret(text: string, secret?: string): string {
 }
 
 function sanitizeErrorText(text: string): string {
-  const clean = text.replace(CONTROL_CHAR_GLOBAL_RE, " ").trim();
+  const clean = replaceControlChars(text).trim();
   if (clean.length <= MAX_ERROR_MESSAGE_LEN) {
     return clean;
   }
@@ -145,7 +168,7 @@ export function buildChatPayload(input: ChatPayloadInput): ChatPayload {
     throw new Error("Model ID must be a string.");
   }
   const rawModel = typeof input.model === "string" ? input.model : "";
-  if (CONTROL_CHAR_RE.test(rawModel)) {
+  if (hasControlChar(rawModel)) {
     throw new Error("Model ID contains invalid control characters.");
   }
   const model = rawModel.trim() || DEFAULT_MODEL;
