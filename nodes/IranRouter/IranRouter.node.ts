@@ -16,7 +16,7 @@ import {
   formatCaughtError,
   normalizeBaseUrl,
   validateApiKey,
-} from "../../src/iranrouter";
+} from "../../src/iranrouter.js";
 
 interface IranRouterCredentials {
   apiKey?: string;
