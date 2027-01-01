@@ -22,7 +22,7 @@ This node integrates n8n workflows directly with a single service — the **Iran
 
 ## Installation & Setup in n8n
 
-1. In n8n, open **Settings → Community Nodes** and install `@iranrouter/n8n-nodes-iranrouter` (once published on npm), or build locally with `npm install && npm run build`.
+1. In n8n, open **Settings → Community Nodes** and install `@iranrouter/n8n-nodes-iranrouter`, or build locally with `npm install && npm run build`.
 2. Create an **IranRouter API** credential:
    - **API Key:** your `ir-...` key from [iranrouter.com](https://iranrouter.com/en) (recommended: use a dedicated key with a daily budget limit per workflow)
    - **Base URL:** `https://iranrouter.com/v1` (stop at `/v1`)
