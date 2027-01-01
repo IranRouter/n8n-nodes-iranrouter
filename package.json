@@ -1,6 +1,6 @@
 {
   "name": "@iranrouter/n8n-nodes-iranrouter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Official n8n node for the IranRouter API (iranrouter.com) — access 500+ AI models through a single OpenAI-compatible API key",
   "license": "MIT",
   "publishConfig": {
