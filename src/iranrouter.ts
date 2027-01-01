@@ -89,12 +89,10 @@ export function normalizeBaseUrl(raw?: unknown): string {
     throw new Error("Invalid base URL: backslashes are not allowed.");
   }
 
-  let parsed: URL;
-  try {
-    parsed = new URL(input);
-  } catch {
+  if (!URL.canParse(input)) {
     throw new Error("Invalid base URL: expected a valid HTTPS URL.");
   }
+  const parsed = new URL(input);
 
   if (parsed.username || parsed.password) {
     throw new Error("Invalid base URL: embedded credentials are not allowed.");
