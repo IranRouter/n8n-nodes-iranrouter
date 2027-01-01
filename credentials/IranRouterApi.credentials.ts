@@ -9,7 +9,10 @@ import type {
 export class IranRouterApi implements ICredentialType {
   name = "iranRouterApi";
   displayName = "IranRouter API";
-  icon: Icon = "file:../nodes/IranRouter/iranrouter.svg";
+  icon: Icon = {
+    light: "file:../nodes/IranRouter/iranrouter.svg",
+    dark: "file:../nodes/IranRouter/iranrouter.dark.svg",
+  };
   documentationUrl = "https://iranrouter.com/en/docs/guides/tools/n8n";
 
   properties: INodeProperties[] = [

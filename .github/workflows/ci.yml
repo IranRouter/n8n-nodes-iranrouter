@@ -55,11 +55,14 @@ jobs:
         run: npm run build
       - name: Lint n8n node package
         run: npx n8n-node lint
+      - name: Scan community package
+        run: npx --yes @n8n/scan-community-package .
       - name: Verify compiled outputs exist
         run: |
           test -f dist/credentials/IranRouterApi.credentials.js
           test -f dist/nodes/IranRouter/IranRouter.node.js
           test -f dist/nodes/IranRouter/iranrouter.svg
+          test -f dist/nodes/IranRouter/iranrouter.dark.svg
           test -f dist/nodes/IranRouter/IranRouter.node.json
       - name: Validate package.json & workflow YAML
         run: |

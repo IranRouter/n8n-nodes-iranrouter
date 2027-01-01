@@ -1,6 +1,6 @@
 {
   "name": "@iranrouter/n8n-nodes-iranrouter",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Official n8n node for the IranRouter API (iranrouter.com) — access 500+ AI models through a single OpenAI-compatible API key",
   "license": "MIT",
   "publishConfig": {
@@ -29,10 +29,10 @@
     "node": ">=22.0.0"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs'); fs.mkdirSync('dist/nodes/IranRouter',{recursive:true}); fs.copyFileSync('nodes/IranRouter/iranrouter.svg','dist/nodes/IranRouter/iranrouter.svg'); fs.copyFileSync('nodes/IranRouter/IranRouter.node.json','dist/nodes/IranRouter/IranRouter.node.json');\"",
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs'); fs.mkdirSync('dist/nodes/IranRouter',{recursive:true}); fs.copyFileSync('nodes/IranRouter/iranrouter.svg','dist/nodes/IranRouter/iranrouter.svg'); fs.copyFileSync('nodes/IranRouter/iranrouter.dark.svg','dist/nodes/IranRouter/iranrouter.dark.svg'); fs.copyFileSync('nodes/IranRouter/IranRouter.node.json','dist/nodes/IranRouter/IranRouter.node.json');\"",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "check": "npm test && npm run build",
-    "prepublishOnly": "node -e \"const fs=require('node:fs'); for (const f of ['dist/credentials/IranRouterApi.credentials.js','dist/nodes/IranRouter/IranRouter.node.js','dist/nodes/IranRouter/iranrouter.svg','dist/nodes/IranRouter/IranRouter.node.json']) { if (!fs.existsSync(f)) { console.error('Missing ' + f + '. Run npm run build before publishing.'); process.exit(1); } }\""
+    "prepublishOnly": "node -e \"const fs=require('node:fs'); for (const f of ['dist/credentials/IranRouterApi.credentials.js','dist/nodes/IranRouter/IranRouter.node.js','dist/nodes/IranRouter/iranrouter.svg','dist/nodes/IranRouter/iranrouter.dark.svg','dist/nodes/IranRouter/IranRouter.node.json']) { if (!fs.existsSync(f)) { console.error('Missing ' + f + '. Run npm run build before publishing.'); process.exit(1); } }\""
   },
   "files": [
     "dist"
@@ -48,7 +48,7 @@
     ]
   },
   "devDependencies": {
-    "@n8n/node-cli": "^0.23.0",
+    "@n8n/node-cli": "^1.7.5",
     "@types/node": "^22.0.0",
     "eslint": "^9.32.0",
     "n8n-workflow": "*",

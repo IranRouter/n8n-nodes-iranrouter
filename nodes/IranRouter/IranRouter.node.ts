@@ -27,7 +27,10 @@ export class IranRouter implements INodeType {
   description: INodeTypeDescription = {
     displayName: "IranRouter",
     name: "iranRouter",
-    icon: "file:iranrouter.svg",
+    icon: {
+      light: "file:iranrouter.svg",
+      dark: "file:iranrouter.dark.svg",
+    },
     group: ["transform"],
     version: 1,
     subtitle: '={{$parameter["operation"]}}',
@@ -71,6 +74,7 @@ export class IranRouter implements INodeType {
         name: "modelMode",
         type: "options",
         noDataExpression: true,
+        required: true,
         displayOptions: {
           show: {
             operation: ["chat"],
@@ -123,21 +127,6 @@ export class IranRouter implements INodeType {
         description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
       },
       {
-        displayName: "System Prompt",
-        name: "systemPrompt",
-        type: "string",
-        typeOptions: {
-          rows: 3,
-        },
-        displayOptions: {
-          show: {
-            operation: ["chat"],
-          },
-        },
-        default: "",
-        description: "Optional system instruction sent before the user prompt",
-      },
-      {
         displayName: "Prompt",
         name: "prompt",
         type: "string",
@@ -166,6 +155,13 @@ export class IranRouter implements INodeType {
         },
         options: [
           {
+            displayName: "JSON Mode",
+            name: "jsonMode",
+            type: "boolean",
+            default: false,
+            description: "Whether to request a JSON object via response_format",
+          },
+          {
             displayName: "Max Tokens",
             name: "maxTokens",
             type: "number",
@@ -175,6 +171,16 @@ export class IranRouter implements INodeType {
             },
             default: 1024,
             description: "Maximum number of tokens to generate",
+          },
+          {
+            displayName: "System Prompt",
+            name: "systemPrompt",
+            type: "string",
+            typeOptions: {
+              rows: 3,
+            },
+            default: "",
+            description: "Optional system instruction sent before the user prompt",
           },
           {
             displayName: "Temperature",
@@ -187,13 +193,6 @@ export class IranRouter implements INodeType {
             },
             default: 0.7,
             description: "Sampling temperature between 0 and 2",
-          },
-          {
-            displayName: "JSON Mode",
-            name: "jsonMode",
-            type: "boolean",
-            default: false,
-            description: "Whether to request a JSON object via response_format",
           },
         ],
       },
@@ -253,9 +252,9 @@ export class IranRouter implements INodeType {
           modelMode === "fromList"
             ? (this.getNodeParameter("modelFromList", i) as string)
             : (this.getNodeParameter("model", i) as string);
-        const systemPrompt = this.getNodeParameter("systemPrompt", i, "") as string;
         const prompt = this.getNodeParameter("prompt", i) as string;
         const options = this.getNodeParameter("options", i, {}) as {
+          systemPrompt?: string;
           maxTokens?: number;
           temperature?: number;
           jsonMode?: boolean;
@@ -263,7 +262,7 @@ export class IranRouter implements INodeType {
 
         const body = buildChatPayload({
           model,
-          systemPrompt,
+          systemPrompt: options.systemPrompt,
           prompt,
           maxTokens: options.maxTokens,
           temperature: options.temperature,
