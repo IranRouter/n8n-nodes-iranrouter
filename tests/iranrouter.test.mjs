@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 
 import {
   DEFAULT_BASE_URL,
@@ -155,4 +156,25 @@ test("explainIranRouterError and formatCaughtError handle n8n shapes, truncate, 
   // Non-HTTP error redaction
   const plainErr = formatCaughtError({ message: `boom ${secret}` }, secret);
   assert.equal(plainErr.includes(secret), false);
+});
+
+test("node codex metadata, themed icons, required modelMode, and options.systemPrompt", () => {
+  const codex = JSON.parse(fs.readFileSync(new URL("../nodes/IranRouter/IranRouter.node.json", import.meta.url), "utf8"));
+  assert.deepEqual(codex.subcategories, { AI: ["Language Models", "Root Nodes"] });
+
+  const nodeSrc = fs.readFileSync(new URL("../nodes/IranRouter/IranRouter.node.ts", import.meta.url), "utf8");
+  assert.match(nodeSrc, /light:\s*"file:iranrouter\.svg"/);
+  assert.match(nodeSrc, /dark:\s*"file:iranrouter\.dark\.svg"/);
+  assert.match(nodeSrc, /name:\s*"modelMode"[\s\S]*?required:\s*true/);
+  assert.match(nodeSrc, /name:\s*"options"[\s\S]*?name:\s*"systemPrompt"/);
+  assert.match(nodeSrc, /systemPrompt:\s*options\.systemPrompt/);
+  assert.equal(nodeSrc.includes('getNodeParameter("systemPrompt"'), false);
+
+  const credSrc = fs.readFileSync(new URL("../credentials/IranRouterApi.credentials.ts", import.meta.url), "utf8");
+  assert.match(credSrc, /light:\s*"file:\.\.\/nodes\/IranRouter\/iranrouter\.svg"/);
+  assert.match(credSrc, /dark:\s*"file:\.\.\/nodes\/IranRouter\/iranrouter\.dark\.svg"/);
+
+  const darkSvg = fs.readFileSync(new URL("../nodes/IranRouter/iranrouter.dark.svg", import.meta.url), "utf8");
+  assert.match(darkSvg, /fill="#ffffff"/);
+  assert.match(darkSvg, /fill="#27457f"/);
 });
