@@ -67,3 +67,11 @@ jobs:
           ruby -ryaml -e 'Dir[".github/**/*.yml"].each { |f| YAML.load_file(f); puts "OK: #{f}" }'
       - name: Run npm publish dry-run
         run: npm publish --dry-run
+      - name: Pack npm tarball
+        run: npm pack
+      - name: Upload npm package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-package
+          path: "*.tgz"
+          if-no-files-found: error

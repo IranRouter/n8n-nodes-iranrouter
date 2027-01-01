@@ -31,7 +31,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs'); fs.mkdirSync('dist/nodes/IranRouter',{recursive:true}); fs.copyFileSync('nodes/IranRouter/iranrouter.svg','dist/nodes/IranRouter/iranrouter.svg'); fs.copyFileSync('nodes/IranRouter/IranRouter.node.json','dist/nodes/IranRouter/IranRouter.node.json');\"",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "check": "npm test && npm run build"
+    "check": "npm test && npm run build",
+    "prepublishOnly": "node -e \"const fs=require('node:fs'); for (const f of ['dist/credentials/IranRouterApi.credentials.js','dist/nodes/IranRouter/IranRouter.node.js','dist/nodes/IranRouter/iranrouter.svg','dist/nodes/IranRouter/IranRouter.node.json']) { if (!fs.existsSync(f)) { console.error('Missing ' + f + '. Run npm run build before publishing.'); process.exit(1); } }\""
   },
   "files": [
     "dist"
